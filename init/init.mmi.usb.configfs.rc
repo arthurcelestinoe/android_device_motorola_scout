@@ -174,6 +174,8 @@ on post-fs
     setprop sys.usb.controller 11201000.usb0
     setprop vendor.usb.acm_cnt 0
     setprop vendor.usb.acm_enable 0
+    # Normally set by the stock /vendor/bin/init.mmi.usb.sh, which we do not ship.
+    setprop vendor.usb.rndis.func.name mtk_rndis.gs4
     setprop sys.usb.configfs 1
 
 on post-fs && property:ro.build.type=userdebug && property:ro.debuggable=1 && property:ro.adb.secure=1
@@ -659,7 +661,7 @@ on property:sys.usb.config=mtp,cdrom,adb && property:vendor.usb.use_ffs_mtp=1 &&
     setprop sys.usb.state ${sys.usb.config}
 
 on property:sys.usb.config=rndis && property:sys.usb.configfs=1
-    setprop sys.usb.config rndis,${persist.vendor.usb.config.extra}
+    setprop sys.usb.config rndis,none
 
 on property:sys.usb.config=rndis,none && property:sys.usb.configfs=1
     mkdir /config/usb_gadget/g1/functions/${vendor.usb.rndis.func.name}
@@ -678,7 +680,7 @@ on property:sys.usb.config=rndis,none && property:sys.usb.configfs=1
 
 
 on property:sys.usb.config=rndis,adb && property:sys.usb.configfs=1
-    setprop sys.usb.config rndis,${persist.vendor.usb.config.extra},adb
+    setprop sys.usb.config rndis,none,adb
 
 on property:sys.usb.config=rndis,none,adb && property:sys.usb.configfs=1
     start adbd
