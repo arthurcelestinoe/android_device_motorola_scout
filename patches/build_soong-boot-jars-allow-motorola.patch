@@ -1,0 +1,15 @@
+diff --git a/scripts/check_boot_jars/package_allowed_list.txt b/scripts/check_boot_jars/package_allowed_list.txt
+index 4dd0093a6..32cdc1460 100644
+--- a/scripts/check_boot_jars/package_allowed_list.txt
++++ b/scripts/check_boot_jars/package_allowed_list.txt
+@@ -281,6 +281,10 @@ mediatek\..*
+ vendor\.mediatek
+ vendor\.mediatek\..*
+ 
++# Motorola adds
++com\.motorola
++com\.motorola\..*
++
+ # NT adds
+ com\.nothing
+ com\.nothing\..*

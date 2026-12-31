@@ -49,11 +49,15 @@ Known limitations:
    | `wpa_supplicant_8-no-wpa-version-3.patch` | `external/wpa_supplicant_8` | The Wi-Fi driver rejects `NL80211_WPA_VERSION_3`; selected by the `wifi_no_wpa_version_3` Soong flag |
    | `frameworks_base-fp-force-pointer-events.patch` | `frameworks/base` | Forward pointer events to the fingerprint HAL and drive the panel FOD HBM through the Motorola `IDisplayPanel` HAL |
    | `frameworks_base-doze-moto-gestures.patch` | `frameworks/base` | Accept the Motorola gesture sensor (not one-shot) for screen-off fingerprint and double tap |
+   | `system_memory_libdmabufheap-export-destructor.patch` | `system/memory/libdmabufheap` | Export `BufferAllocator::~BufferAllocator()` (backport of AOSP "Supply user-provided BufferAllocator destructor"); the MediaTek APU blobs link against it |
+   | `build_soong-boot-jars-allow-motorola.patch` | `build/soong` | Allow the `com.motorola.*` packages of the `mtk-telephony-common` boot jar |
 
    ```
    git -C external/wpa_supplicant_8 apply device/motorola/scout/patches/wpa_supplicant_8-no-wpa-version-3.patch
    git -C frameworks/base apply device/motorola/scout/patches/frameworks_base-fp-force-pointer-events.patch
    git -C frameworks/base apply device/motorola/scout/patches/frameworks_base-doze-moto-gestures.patch
+   git -C system/memory/libdmabufheap apply device/motorola/scout/patches/system_memory_libdmabufheap-export-destructor.patch
+   git -C build/soong apply device/motorola/scout/patches/build_soong-boot-jars-allow-motorola.patch
    ```
 3. Extract the proprietary blobs into `vendor/motorola/scout` by running
    `./extract-files.py` against the `A171VCH.41-15` firmware (a dump of its

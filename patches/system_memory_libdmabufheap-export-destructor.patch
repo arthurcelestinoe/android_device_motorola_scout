@@ -1,0 +1,27 @@
+diff --git a/BufferAllocator.cpp b/BufferAllocator.cpp
+index eee2393..74e1631 100644
+--- a/BufferAllocator.cpp
++++ b/BufferAllocator.cpp
+@@ -119,6 +119,9 @@ BufferAllocator::BufferAllocator() {
+         QueryIonHeaps();
+ }
+ 
++// User-provided and defaulted in the implementation so the compiler will not inline it
++BufferAllocator::~BufferAllocator() = default;
++
+ int BufferAllocator::MapNameToIonMask(const std::string& heap_name, unsigned int ion_heap_mask,
+                                       unsigned int ion_heap_flags) {
+     if (!ion_heap_mask)
+diff --git a/include/BufferAllocator/BufferAllocator.h b/include/BufferAllocator/BufferAllocator.h
+index 8ad85ec..fac53ab 100644
+--- a/include/BufferAllocator/BufferAllocator.h
++++ b/include/BufferAllocator/BufferAllocator.h
+@@ -35,7 +35,7 @@
+ class BufferAllocator {
+   public:
+     BufferAllocator();
+-    ~BufferAllocator() {}
++    ~BufferAllocator();
+ 
+     /* Not copyable or movable */
+     BufferAllocator(const BufferAllocator&) = delete;
